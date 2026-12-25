@@ -1,0 +1,30 @@
+import pandas as pd 
+
+SCORING = {
+    "FGM": 2,
+    "FGA": -0.45,
+    "FTM": 1,
+    "FTA": -0.75,
+    "FG3M": 3,
+    "PTS": 0.5, 
+    "REB": 1.5,
+    "AST": 2,
+    "STL": 3,
+    "BLK": 3,
+    "TOV": -2
+}
+
+games = pd.read_csv("barnes.csv")
+games["FANTASY"] = 0.0
+
+for stat, points in SCORING.items():
+    games["FANTASY"] = games["FANTASY"] + games[stat] * points 
+big_stats = ["PTS", "REB", "AST", "STL", "BLK"]
+tens = (games[big_stats] >=10).sum(axis=1)
+
+games.loc[tens >=2, "FANTASY"] += 3
+games.loc[tens >=3, "FANTASY"] += 5
+
+print(games[["GAME_DATE", "MATCHUP", "PTS", "REB", "AST", "FANTASY"]].head(10))
+print("Average:", round(games["FANTASY"].mean(), 1))
+games.to_csv("barnes_scored.csv", index=False)
