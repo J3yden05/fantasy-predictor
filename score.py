@@ -14,7 +14,7 @@ SCORING = {
     "TOV": -2
 }
 
-games = pd.read_csv("barnes.csv")
+games = pd.read_csv("all_games.csv")
 games["FANTASY"] = 0.0
 
 for stat, points in SCORING.items():
@@ -25,6 +25,9 @@ tens = (games[big_stats] >=10).sum(axis=1)
 games.loc[tens >=2, "FANTASY"] += 3
 games.loc[tens >=3, "FANTASY"] += 5
 
-print(games[["GAME_DATE", "MATCHUP", "PTS", "REB", "AST", "FANTASY"]].head(10))
-print("Average:", round(games["FANTASY"].mean(), 1))
-games.to_csv("barnes_scored.csv", index=False)
+averages = games.groupby("PLAYER_NAME")["FANTASY"].mean()
+
+print(averages.sort_values(ascending=False).head(10).round(1))
+print("Barnes:", round(averages["Scottie Barnes"], 1))
+
+games.to_csv("all_scored.csv", index=False)
