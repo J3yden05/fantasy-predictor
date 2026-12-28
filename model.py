@@ -1,7 +1,7 @@
 import pandas as pd 
 from sklearn.linear_model import LinearRegression
 
-FEATURES = ["SEASON_AVG", "LAST_5", "MIN_5", "DAYS_REST", "HOME"]
+FEATURES = ["SEASON_AVG", "LAST_5", "MIN_5", "DAYS_REST", "HOME",]
 
 games = pd.read_csv("features.csv")
 train = games[games["GAME_DATE"] < "2026-12-10"]
