@@ -31,4 +31,4 @@ guess = model.predict(clues[FEATURES])[0]
 st.metric("Predicted fantasy points", round(guess, 1))
 st.line_chart(player, x="GAME_DATE", y="FANTASY")
 
-st.caption("On average, preduictions are off by about 11 points. States through Dec 26, ,2026")
+st.caption("On average, preduictions are off by about 11 points. Stats through Dec 26,2026")
